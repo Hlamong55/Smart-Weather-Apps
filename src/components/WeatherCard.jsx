@@ -1,9 +1,9 @@
 import { Thermometer, Droplet, Wind, MapPin } from "lucide-react";
 import { getWeatherTheme } from "../utilities/getTheme";
 
-export default function WeatherCard({ locationName, weather }) {
+export default function WeatherCard({ place, weather }) {
 
-  const theme = getWeatherTheme(weather?.icon);
+  const theme = getWeatherTheme(weather?.icon, weather?.condition);
 
   const stats = [
     { icon: Thermometer, label: "Feels like", value: `${weather?.feelsLike}°C` },
@@ -12,7 +12,7 @@ export default function WeatherCard({ locationName, weather }) {
   ];
 
   return (
-    <section className="card relative overflow-hidden p-8 max-[480px]:p-6 animate-rise">
+    <section className="rounded-2xl shadow-2xl relative overflow-hidden p-8 max-[480px]:p-6 animate-rise">
       {/* A hint of the weather colour in the corner of the white card. */}
       <span
         className="absolute -top-24 -right-20 w-64 h-64 rounded-full blur-3xl pointer-events-none"
@@ -24,14 +24,14 @@ export default function WeatherCard({ locationName, weather }) {
         <span className="pill bg-sky-soft text-sky-deep">Today's weather</span>
 
         <h2 className="flex items-center gap-2 font-display text-[28px] max-[480px]:text-[24px] font-bold mt-4 mb-0 m-0">
-          <MapPin size={21} strokeWidth={2.5} className="text-sky flex-shrink-0" />
-          {locationName}
+          <MapPin size={21} strokeWidth={2.5} className="text-sky shrink-0" />
+          {place?.name}
         </h2>
 
         <div className="flex items-end gap-5 mt-6 mb-7 max-[380px]:flex-col max-[380px]:items-start max-[380px]:gap-2">
           <span
-            className="font-display text-[100px] max-[480px]:text-[78px] font-extrabold tracking-tightx leading-[0.82] text-blue-900"
-            // style={{ color: theme.strong }}
+            className="font-display text-[100px] max-[480px]:text-[78px] font-extrabold tracking-tightx leading-[0.82] "
+            style={{ color: theme.strong }}
           >
             {weather?.tempareture}
             <span className="text-[52px] max-[480px]:text-[40px] align-top">°</span>
@@ -50,9 +50,9 @@ export default function WeatherCard({ locationName, weather }) {
           {stats.map(({ icon: Icon, label, value }) => (
             <div
               key={label}
-              className="flex items-center gap-3 bg-[#f7fafe] border border-line rounded-[18px] px-4 py-[14px] transition-colors hover:bg-sky-soft hover:border-sky-light"
+              className="flex items-center gap-3 bg-[#f7fafe] border border-line rounded-[18px] px-4 py-3.5 transition-colors hover:bg-sky-soft hover:border-sky-light"
             >
-              <span className="inline-flex items-center justify-center w-[34px] h-[34px] rounded-[11px] bg-sky-soft text-sky-deep flex-shrink-0">
+              <span className="inline-flex items-center justify-center w-8.5 h-8.5 rounded-[11px] bg-sky-soft text-sky-deep shrink-0">
                 <Icon size={17} strokeWidth={2.25} />
               </span>
               <div className="min-w-0">

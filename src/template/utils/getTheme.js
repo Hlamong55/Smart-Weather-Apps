@@ -83,8 +83,19 @@ const THEMES = {
   },
 };
 
-// Returns the theme for an icon name, or the neutral one for unknown names. 
 
-export function getWeatherTheme(icon) {
-  return THEMES[icon] || THEMES.unknown;
+const ALIASES = {
+  sunny: "clear",
+  sun: "clear",
+  clear_day: "clear",
+};
+
+export function getWeatherTheme(icon, condition) {
+  for (const value of [icon, condition]) {
+    if (typeof value !== "string") continue;
+    const name = value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    const key = ALIASES[name] || name;
+    if (THEMES[key]) return THEMES[key];
+  }
+  return THEMES.unknown;
 }
