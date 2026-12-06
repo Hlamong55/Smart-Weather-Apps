@@ -1,11 +1,11 @@
-import { Clock, Thermometer } from "lucide-react";
+import { Thermometer } from "lucide-react";
+import { getWeatherTheme } from "../utilities/getTheme";
 import WeatherLottie from "./WeatherLottie";
-import { getWeatherTheme } from "../utils/weatherTheme";
 
 
 export default function WeatherType({ weather, place }) {
 
-  const theme = getWeatherTheme(weather.icon);
+  const theme = getWeatherTheme(weather?.icon);
 
   const chipClass =
     "inline-flex items-center gap-2 text-[13px] font-semibold rounded-full px-[14px] py-2";
@@ -28,12 +28,12 @@ export default function WeatherType({ weather, place }) {
       <div className="relative flex flex-col items-center text-center">
         <span className="pill self-start" style={{ background: theme.chip, color: theme.ink }}>
           <span className="w-1.75 h-1.75 rounded-full bg-current animate-pulse" />
-          Live in {place.nname}
+          Live in {place?.name}
         </span>
 
         <WeatherLottie
           kind="weather"
-          name={weather.icon}
+          name={weather?.icon}
           className="my-1 w-67.5 h-67.5 max-[480px]:w-47.5 max-[480px]:h-47.5"
         />
 
@@ -41,25 +41,18 @@ export default function WeatherType({ weather, place }) {
           className="font-display text-[32px] max-[480px]:text-[25px] font-bold leading-tight m-0"
           style={{ color: theme.ink }}
         >
-          {weather.conditionLabel}
+          {weather?.conditionLabel}
         </h3>
         <p className="text-[15px] mt-1 mb-5 m-0" style={{ color: theme.inkSoft }}>
-          {weather.description}
+          {weather?.description}
         </p>
 
         <div className="flex flex-wrap justify-center gap-2">
           <span className={chipClass} style={{ background: theme.chip, color: theme.ink }}>
             <Thermometer size={15} strokeWidth={2.5} />
-            Feels like {weather.feelsLike}°C
+            Feels like {weather?.feelsLike}°C
           </span>
-          {/* The API only sends a time when it has one, so the chip is only
-              shown when we actually got one. */}
-          {weather.updatedAt && (
-            <span className={chipClass} style={{ background: theme.chip, color: theme.ink }}>
-              <Clock size={15} strokeWidth={2.5} />
-              Updated {weather.updatedAt}
-            </span>
-          )}
+          
         </div>
       </div>
     </section>
