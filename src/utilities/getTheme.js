@@ -89,12 +89,17 @@ const ALIASES = {
   clear_day: "clear",
 };
 
-export function getWeatherTheme(icon, condition) {
-  for (const value of [icon, condition]) {
+// Returns a normalized key like "clear", from icon or condition.
+export function getWeatherKey(weather) {
+  for (const value of [weather?.icon, weather?.condition]) {
     if (typeof value !== "string") continue;
     const name = value.trim().toLowerCase().replace(/[\s-]+/g, "_");
     const key = ALIASES[name] || name;
-    if (THEMES[key]) return THEMES[key];
+    if (THEMES[key]) return key;
   }
-  return THEMES.unknown;
+  return "unknown";
+}
+
+export function getWeatherTheme(icon, condition) {
+  return THEMES[getWeatherKey({ icon, condition })];
 }

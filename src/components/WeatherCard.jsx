@@ -39,7 +39,7 @@ export default function WeatherCard({ place, weather }) {
           
           <div className="pb-2">
             {/* Short headline, e.g. "Rain" */}
-            <span className="block font-display text-[21px] font-bold">{weather?.condition}</span>
+            <span className="block font-display text-[21px] font-bold">{weather?.conditionLabel || weather?.description}</span>
 
             {/* Exact meaning of the weather code, e.g. "Heavy rain" */}
             <span className="block text-[14px] font-">{weather?.description}</span>
