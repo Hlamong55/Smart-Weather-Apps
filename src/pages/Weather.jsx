@@ -5,12 +5,14 @@ import WeatherCard from "../components/WeatherCard";
 import WeatherType from "../components/WeatherType";
 import RecommandationCard from "../components/RecommandationCard";
 import { getRecommandation } from "../utilities/getRecommandation";
+import Loader from "../components/Loader";
 
 const Weather = () => {
     const value = useLocation()
     const place = value.state.location
     const [weather, setWeather] = useState(null);
     // console.log("weather", weather);
+    const [loading, setLoading] = useState(false);
     
     useEffect(()=>{
         
@@ -19,12 +21,15 @@ const Weather = () => {
         }
 
         const fetchWeather = async()=> {
+            setLoading(true)
         try {
             const result = await getWeather(place)
             console.log(result);
             setWeather(result);
         } catch(error) {
             console.log(error);
+        } finally{
+            setLoading(false)
         }
     }
 
@@ -34,7 +39,8 @@ const Weather = () => {
 
     return (
         <div>
-            <div className="grid md:grid-cols-2 gap-10">
+            {
+                loading ? <Loader></Loader> : <div className="grid md:grid-cols-2 gap-10">
                 
                 {/* left div */}
                 <div className="space-y-3">
@@ -54,6 +60,7 @@ const Weather = () => {
                 <WeatherType weather={weather} place={place}></WeatherType>
 
             </div>
+            }
         </div>
     );
 };
