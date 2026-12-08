@@ -1,98 +1,24 @@
 
 import { Thermometer } from "lucide-react";
-import { getWeatherTheme } from "../utilities/getTheme";
+import {
+  getWeatherTheme,
+  getWeatherAnimationName,
+} from "../utilities/getTheme";
+
 import WeatherLottie from "./WeatherLottie";
 
-// ========================================
-// WEATHER CONDITION TO LOTTIE ANIMATION
-// ========================================
+export default function WeatherType({ weather, place }) {
 
-function getAnimationName(weather) {
-  if (!weather) return null;
+  // ========================================
+  // SHARED WEATHER CONDITION MAPPING
+  // ========================================
 
-  const condition = `${
-    weather.icon || ""
-  } ${weather.condition || ""}`.toLowerCase();
+  const animationName =
+    getWeatherAnimationName(weather);
 
-  const temperature = Number(
-    weather.tempareture
-  );
-
-  // Fog, Mist, Haze
-  if (/fog|mist|haze|dust|smoke/.test(condition)) {
-    return "fog";
-  }
-
-  // Snow
-  if (/snow|ice|rime/.test(condition)) {
-    return "snow";
-  }
-
-  // Rain, Thunderstorm
-  if (
-    /rain|drizzle|shower|thunder|storm|hail|squall|funnel|precipitation/.test(
-      condition
-    )
-  ) {
-    return "rain";
-  }
-
-  // Cloudy Weather
-  if (/cloud|overcast/.test(condition)) {
-    return "cloudy";
-  }
-
-  // Clear Night
-  if (condition.includes("clear_night")) {
-    return "pleasant";
-  }
-
-  // Clear / Sunny Weather
-  if (/clear|sun/.test(condition)) {
-    if (
-      Number.isFinite(temperature) &&
-      temperature >= 35
-    ) {
-      return "hot";
-    }
-
-    if (
-      Number.isFinite(temperature) &&
-      temperature >= 28
-    ) {
-      return "warm";
-    }
-
-    if (
-      Number.isFinite(temperature) &&
-      temperature <= 12
-    ) {
-      return "cold";
-    }
-
-    return "sunny";
-  }
-
-  // Temperature Based Fallback
-  if (Number.isFinite(temperature)) {
-    if (temperature >= 35) return "hot";
-    if (temperature >= 28) return "warm";
-    if (temperature <= 12) return "cold";
-  }
-
-  // Default Animation
-  return "pleasant";
-}
-
-// ========================================
-// WEATHER TYPE COMPONENT
-// ========================================
-
-export default function WeatherType({
-  weather,
-  place,
-}) {
-  const animationName = getAnimationName(weather);
+  // ========================================
+  // WEATHER THEME
+  // ========================================
 
   const theme = getWeatherTheme(
     weather?.icon,
@@ -113,7 +39,8 @@ export default function WeatherType({
         background: theme.sky,
       }}
     >
-      {/* BACKGROUND GLOW */}
+
+      {/* BACKGROUND ACCENT */}
 
       <span
         className="absolute left-1/2 top-[42%] w-90 h-90 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl pointer-events-none"
@@ -147,13 +74,13 @@ export default function WeatherType({
           Live in {place?.name}
         </span>
 
-        {/* =================================
-            WEATHER LOTTIE ANIMATION
-        ================================= */}
+        {/* ========================================
+            WEATHER CONDITION ANIMATION
+        ======================================== */}
 
         {animationName ? (
           <WeatherLottie
-            kind="advice"
+            kind="weather"
             name={animationName}
             className="my-1 w-67.5 h-67.5 max-[480px]:w-47.5 max-[480px]:h-47.5"
           />
@@ -175,7 +102,7 @@ export default function WeatherType({
           {label}
         </h3>
 
-        {/* WEATHER DESCRIPTION */}
+        {/* DESCRIPTION */}
 
         <p
           className="text-[15px] mt-1 mb-5 m-0"

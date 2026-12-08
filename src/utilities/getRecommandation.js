@@ -1,134 +1,258 @@
+
+const makeAdvice = (type, label, text) => ({
+  type,
+  label,
+  text,
+});
+
 export const getRecommandation = (weather) => {
-    if (!weather) {
-        return;
-    }
+  if (!weather) return undefined;
 
-    switch (weather.condition) {
-        case "clear":
-        case "mainly_clear":
-            return {
-                type: "sunny",
-                label: "Sunny",
-                text: "It's a clear day outside. Enjoy the sunshine!"
-            };
+  const condition = String(
+    weather.condition || ""
+  ).trim().toLowerCase();
 
-        case "partly_cloudy":
-            return {
-                type: "cloudy",
-                label: "Partly Cloudy",
-                text: "It's partly cloudy outside. Have a great day!"
-            };
+  // Existing get-weather.js uses "tempareture"
+  const temperature = Number(weather.tempareture);
+  const hasTemperature = Number.isFinite(temperature);
 
-        case "overcast":
-            return {
-                type: "cloudy",
-                label: "Overcast",
-                text: "The sky is overcast. You may want to carry an umbrella."
-            };
+  switch (condition) {
 
-        case "smoke":
-        case "haze":
-        case "dust":
-        case "mist":
-            return {
-                type: "warning",
-                label: "Poor Visibility",
-                text: "Visibility may be low outside. Drive carefully and avoid unnecessary outdoor activities."
-            };
+    // =====================================
+    // CLEAR / SUNNY
+    // =====================================
 
-        case "fog":
-        case "rime_fog":
-            return {
-                type: "fog",
-                label: "Foggy",
-                text: "It's foggy outside. Drive slowly and use fog lights if needed."
-            };
+    case "clear":
+    case "mainly_clear":
+      if (weather.icon === "clear_night") {
+        return makeAdvice(
+          "pleasant",
+          "Clear Night",
+          "The sky is clear tonight. Enjoy the evening and stay comfortable."
+        );
+      }
 
-        case "drizzle":
-        case "freezing_drizzle":
-            return {
-                type: "rain",
-                label: "Drizzle",
-                text: "Light precipitation is expected. Carry an umbrella when going outside."
-            };
+      if (hasTemperature && temperature >= 35) {
+        return makeAdvice(
+          "hot",
+          "Hot Weather",
+          "It's very hot outside. Drink water regularly and avoid prolonged direct sunlight."
+        );
+      }
 
-        case "rain":
-        case "rain_shower":
-            return {
-                type: "rain",
-                label: "Rain",
-                text: "It's rainy outside. Carry an umbrella and drive safely."
-            };
+      if (hasTemperature && temperature >= 28) {
+        return makeAdvice(
+          "warm",
+          "Warm Weather",
+          "It's warm outside. Stay hydrated and take breaks if you're outdoors."
+        );
+      }
 
-        case "freezing_rain":
-            return {
-                type: "warning",
-                label: "Freezing Rain",
-                text: "Freezing rain can make roads slippery. Avoid unnecessary travel."
-            };
+      if (hasTemperature && temperature <= 12) {
+        return makeAdvice(
+          "cold",
+          "Cold Weather",
+          "It's cold outside. Wear warm clothing when you go out."
+        );
+      }
 
-        case "snow":
-        case "snow_shower":
-        case "blowing_snow":
-        case "snow_grains":
-            return {
-                type: "snow",
-                label: "Snow",
-                text: "It's snowing outside. Drive safely and wear warm clothes."
-            };
+      return makeAdvice(
+        "sunny",
+        "Sunny",
+        "It's a clear day outside. Enjoy the sunshine!"
+      );
 
-        case "rain_snow":
-        case "rain_snow_shower":
-            return {
-                type: "snow",
-                label: "Rain and Snow",
-                text: "Rain and snow are expected. Stay warm and travel carefully."
-            };
+    // =====================================
+    // CLOUDY
+    // =====================================
 
-        case "ice_crystals":
-        case "ice_pellets":
-        case "hail":
-        case "snow_hail":
-            return {
-                type: "warning",
-                label: "Icy Weather",
-                text: "Icy precipitation may make roads dangerous. Stay safe and avoid unnecessary travel."
-            };
+    case "partly_cloudy":
+      return makeAdvice(
+        "cloudy",
+        "Partly Cloudy",
+        "It's partly cloudy outside. Have a great day!"
+      );
 
-        case "thunderstorm":
-        case "thunderstorm_hail":
-            return {
-                type: "storm",
-                label: "Thunderstorm",
-                text: "A thunderstorm is occurring or expected. Stay indoors and avoid open areas."
-            };
+    case "overcast":
+      return makeAdvice(
+        "cloudy",
+        "Overcast",
+        "The sky is overcast. You may want to carry an umbrella."
+      );
 
-        case "squalls":
-            return {
-                type: "wind",
-                label: "Strong Winds",
-                text: "Strong wind gusts are possible. Secure loose objects and travel carefully."
-            };
+    // =====================================
+    // POOR VISIBILITY
+    // =====================================
 
-        case "funnel_cloud":
-            return {
-                type: "warning",
-                label: "Severe Weather",
-                text: "A funnel cloud has been reported. Seek shelter and follow local weather alerts."
-            };
+    case "smoke":
+    case "haze":
+    case "dust":
+    case "mist":
+      return makeAdvice(
+        "fog",
+        "Poor Visibility",
+        "Visibility may be low outside. Drive carefully and avoid unnecessary outdoor activities."
+      );
 
-        case "precipitation":
-            return {
-                type: "rain",
-                label: "Precipitation",
-                text: "Precipitation is possible. Check the weather before heading outside."
-            };
+    case "fog":
+    case "rime_fog":
+      return makeAdvice(
+        "fog",
+        "Foggy",
+        "It's foggy outside. Drive slowly and use fog lights if needed."
+      );
 
-        default:
-            return {
-                type: "info",
-                label: "Weather Update",
-                text: "Check the latest weather forecast before heading outside."
-            };
-    }
+    // =====================================
+    // DRIZZLE / SHOWERS
+    // =====================================
+
+    case "drizzle":
+    case "drizzle_rain":
+    case "shower":
+      return makeAdvice(
+        "rain",
+        "Drizzle / Showers",
+        "Light precipitation is possible. Carry an umbrella when going outside."
+      );
+
+    // =====================================
+    // FREEZING RAIN / DRIZZLE
+    // =====================================
+
+    case "freezing_drizzle":
+    case "freezing_rain":
+      return makeAdvice(
+        "cold",
+        "Freezing Precipitation",
+        "Freezing rain or drizzle can make roads slippery. Avoid unnecessary travel."
+      );
+
+    // =====================================
+    // RAIN
+    // =====================================
+
+    case "rain":
+    case "rain_shower":
+      return makeAdvice(
+        "rain",
+        "Rain",
+        "It's rainy outside. Carry an umbrella and drive safely."
+      );
+
+    // =====================================
+    // SNOW
+    // =====================================
+
+    case "snow":
+    case "snow_shower":
+    case "blowing_snow":
+    case "snow_grains":
+      return makeAdvice(
+        "snow",
+        "Snow",
+        "It's snowing outside. Drive safely and wear warm clothes."
+      );
+
+    case "rain_snow":
+    case "rain_snow_shower":
+      return makeAdvice(
+        "snow",
+        "Rain and Snow",
+        "Rain and snow are expected. Stay warm and travel carefully."
+      );
+
+    // =====================================
+    // ICE / HAIL
+    // =====================================
+
+    case "ice_crystals":
+    case "ice_pellets":
+    case "hail":
+    case "snow_hail":
+      return makeAdvice(
+        "cold",
+        "Icy Weather",
+        "Icy precipitation may make roads dangerous. Stay safe and avoid unnecessary travel."
+      );
+
+    // =====================================
+    // THUNDERSTORM
+    // =====================================
+
+    case "thunderstorm":
+    case "thunderstorm_hail":
+      return makeAdvice(
+        "rain",
+        "Thunderstorm",
+        "A thunderstorm is occurring or expected. Stay indoors and avoid open areas."
+      );
+
+    // =====================================
+    // STRONG WINDS
+    // =====================================
+
+    case "squalls":
+      return makeAdvice(
+        "cloudy",
+        "Strong Winds",
+        "Strong wind gusts are possible. Secure loose objects and travel carefully."
+      );
+
+    // =====================================
+    // SEVERE WEATHER
+    // =====================================
+
+    case "funnel_cloud":
+      return makeAdvice(
+        "rain",
+        "Severe Weather",
+        "A funnel cloud has been reported. Seek shelter and follow local weather alerts."
+      );
+
+    // =====================================
+    // GENERAL PRECIPITATION
+    // =====================================
+
+    case "precipitation":
+      return makeAdvice(
+        "rain",
+        "Precipitation",
+        "Precipitation is possible. Check the weather before heading outside."
+      );
+
+    // =====================================
+    // UNKNOWN CONDITION FALLBACK
+    // =====================================
+
+    default:
+      if (hasTemperature && temperature >= 35) {
+        return makeAdvice(
+          "hot",
+          "Hot Weather",
+          "Stay hydrated and limit prolonged outdoor activity in the heat."
+        );
+      }
+
+      if (hasTemperature && temperature >= 28) {
+        return makeAdvice(
+          "warm",
+          "Warm Weather",
+          "It's warm outside. Stay hydrated and dress comfortably."
+        );
+      }
+
+      if (hasTemperature && temperature <= 12) {
+        return makeAdvice(
+          "cold",
+          "Cold Weather",
+          "It's cold outside. Wear warm clothing when going out."
+        );
+      }
+
+      return makeAdvice(
+        "pleasant",
+        "Weather Update",
+        "Check the latest weather forecast before heading outside."
+      );
+  }
 };
