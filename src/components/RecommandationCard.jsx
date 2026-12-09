@@ -24,7 +24,7 @@ export default function RecommendationCard({ recommandation }) {
       className={`flex items-start gap-4.5 w-full rounded-2xl border-l-8 border-solid shadow-xl p-7 max-[480px]:p-5 transition-transform duration-200 hover:-translate-y-1 animate-rise [animation-delay:160ms] ${style.card}`}
       style={{ borderLeftColor: style.color }}
     >
-      <span className="inline-flex items-center justify-center w-16 h-16 rounded-[20px] bg-white/90 ring-1 ring-black shadow-sm-soft shrink-0">
+      <span className="inline-flex items-center justify-center w-16 h-16 rounded-[20px] bg-white/90 ring-1 ring-black/30 shadow-sm-soft shrink-0">
         <WeatherLottie kind="advice" name={recommandation?.type} className="w-14 h-14" />
       </span>
       <div>

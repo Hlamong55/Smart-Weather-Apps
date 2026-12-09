@@ -9,10 +9,6 @@ import WeatherLottie from "./WeatherLottie";
 
 export default function WeatherType({ weather, place }) {
 
-  // ========================================
-  // SHARED WEATHER CONDITION MAPPING
-  // ========================================
-
   const animationName =
     getWeatherAnimationName(weather);
 
@@ -94,7 +90,7 @@ export default function WeatherType({ weather, place }) {
         {/* WEATHER CONDITION */}
 
         <h3
-          className="font-display text-[32px] max-[480px]:text-[25px] font-bold leading-tight m-0"
+          className="font-display text-[32px] max-[480px]:text-[25px] font-bold leading-tight m-0 mb-6"
           style={{
             color: theme.ink,
           }}
@@ -102,16 +98,6 @@ export default function WeatherType({ weather, place }) {
           {label}
         </h3>
 
-        {/* DESCRIPTION */}
-
-        <p
-          className="text-[15px] mt-1 mb-5 m-0"
-          style={{
-            color: theme.inkSoft,
-          }}
-        >
-          {weather?.description}
-        </p>
 
         {/* FEELS LIKE */}
 
